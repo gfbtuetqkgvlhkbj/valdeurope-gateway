@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Val d'Europe - Global Gateway</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .bg-gradient-custom { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+        .city-card:hover { transform: translateY(-5px); transition: all 0.3s ease; }
+        .map-pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <header class="bg-gradient-custom text-white p-8 shadow-2xl text-center">
+        <h1 class="text-3xl font-bold tracking-widest text-yellow-500 uppercase">Val d'Europe : Global Gateway</h1>
+        <p class="mt-2 text-gray-300 italic">"Votre business à 10 minutes du monde."</p>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-6">
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <div class="md:col-span-1 space-y-4">
+                <h2 class="text-xl font-semibold text-slate-800 border-b-2 border-yellow-500 pb-2 mb-4">Destinations</h2>
+                
+                <div id="city-list" class="space-y-3">
+                    </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col items-center justify-center p-12 text-center border border-gray-200">
+                <div id="display-content" class="space-y-6">
+                    <div class="text-slate-300 text-6xl mb-6"><i class="fa-solid fa-earth-europe map-pulse"></i></div>
+                    <h3 class="text-2xl text-slate-600 font-light italic">Sélectionnez une capitale pour calculer votre temps de trajet depuis le Val d'Europe.</h3>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>© 2026 Val d'Europe Attractivité - Hub TGV Interconnecté / CDG 10mn</p>
+        </footer>
+    </main>
+
+    <script>
+        const destinations = [
+            { city: "Londres", country: "Angleterre", time: "2h 15", mode: "Eurostar / TGV Direct", color: "blue" },
+            { city: "New York", country: "USA", time: "8h 10", mode: "TGV (10mn) + Vol Direct CDG", color: "indigo" },
+            { city: "Pékin", country: "Chine", time: "10h 45", mode: "TGV (10mn) + Vol Direct CDG", color: "red" },
+            { city: "Séoul", country: "Corée du Sud", time: "11h 30", mode: "TGV (10mn) + Vol Direct CDG", color: "blue" },
+            { city: "Johannesburg", country: "Afrique du Sud", time: "10h 50", mode: "TGV (10mn) + Vol Direct CDG", color: "green" },
+            { city: "Bruxelles", country: "Belgique", time: "1h 20", mode: "TGV Thalys Direct", color: "yellow" },
+            { city: "Francfort", country: "Allemagne", time: "3h 40", mode: "TGV / ICE Direct", color: "slate" }
+        ];
+
+        const cityList = document.getElementById('city-list');
+        const display = document.getElementById('display-content');
+
+        destinations.forEach((dest, index) => {
+            const btn = document.createElement('div');
+            btn.className = "city-card bg-white p-4 rounded-xl shadow-sm cursor-pointer hover:bg-slate-50 border-l-4 border-transparent hover:border-yellow-500 flex justify-between items-center";
+            btn.innerHTML = `<div><span class="font-bold text-slate-800">${dest.city}</span><br><span class="text-xs text-gray-400">${dest.country}</span></div> <i class="fa-solid fa-chevron-right text-gray-300"></i>`;
+            btn.onclick = () => showTime(index);
+            cityList.appendChild(btn);
+        });
+
+        function showTime(id) {
+            const d = destinations[id];
+            display.innerHTML = `
+                <div class="animate-in fade-in zoom-in duration-500">
+                    <h3 class="text-4xl font-bold text-slate-800 mb-2">${d.city}</h3>
+                    <p class="text-yellow-600 font-semibold mb-8 uppercase tracking-widest">${d.country}</p>
+                    <div class="text-7xl font-black text-slate-900 mb-4">${d.time}</div>
+                    <p class="text-gray-500 text-lg mb-8 italic italic">Trajet total porte-à-porte</p>
+                    <div class="bg-slate-100 p-6 rounded-2xl border-dashed border-2 border-slate-300 inline-block">
+                        <p class="text-slate-700 font-medium"><i class="fa-solid fa-train-subway mr-2"></i> Connexion via : ${d.mode}</p>
+                    </div>
+                    <div class="mt-8">
+                        <button onclick="window.location.reload()" class="text-slate-400 hover:text-slate-800 underline text-sm">Réinitialiser la carte</button>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
